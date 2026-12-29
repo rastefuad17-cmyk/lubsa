@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لُبسة — جرّب اللبس قبل ما تشتري</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#faf6f2;color:#2b2118}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eadfd2;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-size:26px;font-weight:800;color:#7a1f2b}
+.pill{background:#f3e7da;border-radius:999px;padding:6px 12px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:16px 14px 110px}
+h1{font-size:24px;margin:10px 0 4px}.sub{color:#7a6a5c;margin:0 0 16px}
+.steps{display:flex;gap:8px;margin:14px 0}
+.step{flex:1;text-align:center;background:#fff;border:1px solid #eadfd2;border-radius:12px;padding:10px 4px;font-weight:700}
+.card{background:#fff;border:1px solid #eadfd2;border-radius:16px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 6px;font-size:19px}.hint{color:#7a6a5c;font-size:14px;margin:0 0 12px}
+input,select{width:100%;padding:12px;border:1px solid #d9c8b4;border-radius:10px;margin:6px 0;font-size:16px;background:#fff}
+button{background:#7a1f2b;color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin:6px 0}
+button.secondary{background:#f3e7da;color:#2b2118}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #d9c8b4;background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600}
+.chip.on{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+label{font-weight:700;display:block;margin:12px 0 4px}
+img.preview{width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#f7efe6}
+#bottomBar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #eadfd2;padding:10px 14px;z-index:5}
+#bottomBar .inner{max-width:880px;margin:0 auto}
+.msg{padding:12px;border-radius:12px;margin:10px 0;display:none}
+.msg.err{background:#fde8e8;color:#8a1f1f;display:block}
+.msg.ok{background:#e6f4ea;color:#1e6b34;display:block}
+.compare{position:relative;overflow:hidden;border-radius:12px}
+.compare img{width:100%;display:block}
+.compare .top{position:absolute;inset:0;overflow:hidden}
+.compare .top img{height:100%;object-fit:cover}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.hist img{width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid #eadfd2;text-align:right}
+.small{font-size:13px;color:#7a6a5c}
+</style>
+</head>
+<body>
+<header><div class="logo">لُبسة</div><div class="pill" id="triesPill">سجّل حتى تجرّب</div></header>
+<main>
+<h1>شوف القطعة عليك قبل ما تشتريها</h1>
+<p class="sub">ارفع صورة القطعة أو سكرين شوت، صمّم الكاركتر، وشوفها ملبوسة بصورة واقعية.</p>
+<div class="steps"><div class="step">١ القطعة</div><div class="step">٢ الكاركتر</div><div class="step">٣ النتيجة</div></div>
+<div class="msg" id="msg"></div>
+
+<section class="card" id="accountCard">
+<h2>حسابك</h2>
+<p class="hint" id="accountHint">سجّل بحساب Google أو بالاسم والجيميل. كل حساب جديد يحتاج موافقة صاحب الموقع، وكل حساب معتمد إله 10 تجارب.</p>
+<div id="googleBtn"></div>
+<input id="name" placeholder="الاسم">
+<input id="email" type="email" placeholder="بريد Gmail" dir="ltr">
+<input id="password" type="password" placeholder="كلمة السر">
+<div class="row"><button onclick="register()">سجّل حسابي</button><button class="secondary" onclick="login()">عندي حساب</button></div>
+<button class="secondary" id="logoutBtn" style="display:none" onclick="logout()">تسجيل خروج</button>
+</section>
+
+<section class="card">
+<h2>١ — القطعة</h2>
+<p class="hint">ارفع صورة واضحة للقطعة أو سكرين شوت من شي إن.</p>
+<input type="file" id="file" accept="image/*">
+<img class="preview" id="garmentPreview" style="display:none">
+<label>نوع القطعة</label>
+<div class="chips" id="garmentType">
+<button class="chip on" data-v="clothing">ملابس</button><button class="chip" data-v="shoes">حذاء</button><button class="chip" data-v="bag">جنطة</button><button class="chip" data-v="accessory">إكسسوار</button>
+</div>
+</section>
+
+<section class="card">
+<h2>٢ — الكاركتر</h2>
+<label>الجنس</label>
+<div class="chips" id="gender"><button class="chip on" data-v="female">أنثى</button><button class="chip" data-v="male">ذكر</button></div>
+<label>الطول: <span id="heightVal">165</span> سم</label>
+<input type="range" id="height" min="145" max="200" value="165" oninput="heightVal.textContent=this.value">
+<label>القياس</label>
+<div class="chips" id="size"><button class="chip" data-v="S">S</button><button class="chip on" data-v="M">M</button><button class="chip" data-v="L">L</button><button class="chip" data-v="XL">XL</button></div>
+<label>لون البشرة</label>
+<div class="chips" id="skin"><button class="chip on" data-v="light">فاتحة</button><button class="chip" data-v="medium-light">حنطية فاتحة</button><button class="chip" data-v="medium">حنطية</button><button class="chip" data-v="dark">سمراء</button></div>
+<label>تسريحة الشعر</label>
+<div class="chips" id="hairStyle"><button class="chip on" data-v="long straight">طويل ناعم</button><button class="chip" data-v="wavy">مموّج</button><button class="chip" data-v="short">قصير</button><button class="chip" data-v="curly">مجعّد</button></div>
+<label>لون الشعر</label>
+<div class="chips" id="hairColor"><button class="chip on" data-v="dark brown">بني غامق</button><button class="chip" data-v="black">أسود</button><button class="chip" data-v="blonde">أشقر</button><button class="chip" data-v="red">أحمر</button></div>
+<label><input type="checkbox" id="hijab" style="width:auto"> مع حجاب</label>
+</section>
+
+<section class="card" id="resultCard" style="display:none">
+<h2>٣ — هيچ تبين باللبس</h2>
+<div class="compare"><img id="resultImg"><div class="top" id="compareTop"><img id="compareGarment"></div></div>
+<input type="range" min="0" max="100" value="50" oninput="compareTop.style.width=this.value+'%'">
+<p class="small">حرّك المؤشر للمقارنة بين القطعة والنتيجة.</p>
+<div class="row"><button class="secondary" onclick="downloadResult()">تنزيل</button><button class="secondary" onclick="shareResult()">مشاركة</button></div>
+</section>
+
+<section class="card" id="historyCard" style="display:none"><h2>تجاربي السابقة</h2><div class="hist" id="history"></div></section>
+
+<section class="card">
+<h2>لصاحب الموقع — إدارة الحسابات</h2>
+<input id="ownerPassword" type="password" placeholder="كلمة سر صاحب الموقع">
+<button class="secondary" onclick="adminLogin()">دخول الإدارة</button>
+<div id="adminArea"></div>
+</section>
+</main>
+<div id="bottomBar"><div class="inner"><button id="genBtn" onclick="generate()">ولّد صورة اللبس</button></div></div>
+
+<script>
+let token = localStorage.getItem('lubsa_token') || '';
+let ownerToken = '';
+let garmentData = '';
+let account = null;
+const $ = (id) => document.getElementById(id);
+function msg(text, ok) { const m = $('msg'); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.scrollIntoView({behavior:'smooth', block:'center'}); }
+async function api(path, opts = {}) {
+  const r = await fetch(path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (opts.owner ? ownerToken : token) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'حدث خطأ');
+  return data;
+}
+document.querySelectorAll('.chips').forEach(group => group.addEventListener('click', e => {
+  if (!e.target.classList.contains('chip')) return;
+  group.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  e.target.classList.add('on');
+}));
+const chipVal = (id) => document.querySelector('#' + id + ' .chip.on').dataset.v;
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = img.width * scale; c.height = img.height * scale;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    garmentData = c.toDataURL('image/jpeg', 0.9);
+    $('garmentPreview').src = garmentData; $('garmentPreview').style.display = 'block';
+  };
+  img.src = URL.createObjectURL(f);
+});
+function setAccount(acc) {
+  account = acc;
+  $('logoutBtn').style.display = acc ? 'block' : 'none';
+  if (!acc) { $('triesPill').textContent = 'سجّل حتى تجرّب'; return; }
+  $('triesPill').textContent = acc.status === 'approved' ? `باقي لك ${acc.triesLeft} من 10 تجارب` : 'بانتظار موافقة صاحب الموقع';
+  $('accountHint').textContent = acc.status === 'approved' ? `أهلاً ${acc.name}، حسابك معتمد.` : acc.status === 'rejected' ? 'تم رفض حسابك، تواصل مع صاحب الموقع.' : `أهلاً ${acc.name}، حسابك بانتظار موافقة صاحب الموقع. من يوافق تكدر تجرّب 10 مرات.`;
+  loadHistory();
+}
+async function register() { try { const d = await api('/api/register', {method:'POST', body:{name:$('name').value, email:$('email').value, password:$('password').value}}); token = d.token; localStorage.setItem('lubsa_token', token); setAccount(d.account); msg('تم التسجيل، حسابك بانتظار موافقة صاحب الموقع', true); } catch(e) { msg(e.message); } }
+async function login() { try { const d = await api('/api/login', {method:'POST', body:{email:$('email').value, password:$('password').value}}); token = d.token; localStorage.setItem('lubsa_token', token); setAccount(d.account); msg('أهلاً بعودتك', true); } catch(e) { msg(e.message); } }
+function logout() { token = ''; localStorage.removeItem('lubsa_token'); setAccount(null); $('historyCard').style.display = 'none'; }
+async function generate() {
+  if (!account) return msg('سجّل حسابك أولاً');
+  if (account.status !== 'approved') return msg('حسابك بانتظار موافقة صاحب الموقع');
+  if (!garmentData) return msg('ارفع صورة القطعة أولاً');
+  const btn = $('genBtn'); btn.disabled = true; btn.textContent = 'دا نولّد الصورة… انتظر شوية';
+  try {
+    const specs = { gender: chipVal('gender'), height: +$('height').value, size: chipVal('size'), skin: chipVal('skin'), hairStyle: chipVal('hairStyle'), hairColor: chipVal('hairColor'), hijab: $('hijab').checked };
+    const d = await api('/api/generate', {method:'POST', body:{image: garmentData, specs, garmentType: chipVal('garmentType')}});
+    $('resultImg').src = d.result; $('compareGarment').src = garmentData;
+    $('resultCard').style.display = 'block'; $('resultCard').scrollIntoView({behavior:'smooth'});
+    setAccount(d.account);
+    msg(d.cached ? 'هاي نتيجة محفوظة، ما انحسبت من تجاربك' : 'تم التوليد', true);
+  } catch(e) { msg(e.message); }
+  btn.disabled = false; btn.textContent = 'ولّد صورة اللبس';
+}
+async function loadHistory() {
+  if (!token) return;
+  try { const d = await api('/api/history');
+    if (d.items.length) { $('historyCard').style.display = 'block'; $('history').innerHTML = d.items.map(i => `<img src="${i.result}">`).join(''); }
+  } catch {}
+}
+function downloadResult() { const a = document.createElement('a'); a.href = $('resultImg').src; a.download = 'lubsa.jpg'; a.click(); }
+async function shareResult() { try { await navigator.share({ title: 'لُبسة', text: 'شوف شلون تبين القطعة باللبس' }); } catch {} }
+async function adminLogin() {
+  try { const d = await api('/api/admin/login', {method:'POST', body:{password:$('ownerPassword').value}}); ownerToken = d.token; loadAdmin(); }
+  catch(e) { msg(e.message); }
+}
+async function loadAdmin() {
+  const d = await api('/api/admin/accounts', {owner:true});
+  const label = {pending:'بانتظار الموافقة', approved:'معتمد', rejected:'مرفوض'};
+  $('adminArea').innerHTML = '<table><tr><th>الاسم</th><th>الجيميل</th><th>الحالة</th><th>التجارب</th><th></th></tr>' +
+    d.accounts.map(a => `<tr><td>${a.name}</td><td dir="ltr">${a.email}</td><td>${label[a.status]}</td><td>${a.triesUsed}/10</td>
+    <td>${a.status !== 'approved' ? `<button onclick="decide('${a.id}','approved')">موافقة</button>` : ''}
+    ${a.status !== 'rejected' ? `<button class="secondary" onclick="decide('${a.id}','rejected')">رفض/إلغاء</button>` : ''}</td></tr>`).join('') + '</table>' +
+    (d.accounts.length ? '' : '<p class="small">ماكو حسابات بعد.</p>');
+}
+async function decide(id, status) { await api('/api/admin/decide', {method:'POST', owner:true, body:{id, status}}); loadAdmin(); }
+(async () => {
+  const cfg = await api('/api/config').catch(() => ({}));
+  if (cfg.googleClientId) {
+    const init = () => { google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: async (r) => {
+      try { const d = await api('/api/google', {method:'POST', body:{credential: r.credential}}); token = d.token; localStorage.setItem('lubsa_token', token); setAccount(d.account); msg('تم تسجيل الدخول بـ Google', true); } catch(e) { msg(e.message); }
+    }}); google.accounts.id.renderButton($('googleBtn'), { theme: 'outline', size: 'large', text: 'continue_with', locale: 'ar', width: 320 }); };
+    window.google ? init() : window.addEventListener('load', init);
+  }
+  if (token) { try { const d = await api('/api/me'); setAccount(d.account); } catch { logout(); } }
+})();
+</script>
+</body>
+</html>
