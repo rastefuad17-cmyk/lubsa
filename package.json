@@ -1,0 +1,1 @@
+{"description":"لُبسة — موقع تجربة ملابس على كاركتر واقعي","engines":{"node":">=18"},"main":"server.js","name":"lubsa","scripts":{"start":"node server.js"},"version":"1.0.0"}
