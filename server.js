@@ -33,7 +33,7 @@ function body(req) {
 }
 const auth = (req) => sessions.get((req.headers.authorization || '').replace('Bearer ', ''));
 const accountOf = (req) => db.accounts.find((a) => a.id === auth(req));
-const pub = (a) => a && ({ id: a.id, name: a.name, email: a.email, status: a.status, triesUsed: a.triesUsed, triesLeft: Math.max(0, 10 - a.triesUsed), google: !!a.google });
+const pub = (a) => a && ({ id: a.id, name: a.name, email: a.email, phone: a.phone || null, status: a.status, triesUsed: a.triesUsed, triesLeft: Math.max(0, 9 - a.triesUsed), google: !!a.google });
 
 async function fashnGenerate(imageDataUrl, specs, garmentType) {
   const prompt = `Photorealistic ${garmentType === 'accessory' ? 'upper-body' : 'full-body'} photo of a ${specs.gender === 'male' ? 'man' : 'woman'}, ${specs.height} cm tall, size ${specs.size} build, ${specs.skin} skin tone, ${specs.hairStyle} ${specs.hairColor} hair${specs.hijab ? ', wearing a hijab' : ''}, wearing exactly this product with the same color, pattern, fabric and cut. Ignore any screenshot UI or text in the product image. Clean light studio background, soft lighting, natural pose facing the camera, no text, no logos.`;
@@ -65,6 +65,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       return res.end(fs.readFileSync(path.join(__dirname, 'public', 'index.html')));
     }
+    if (p.startsWith('/img/')) {
+      const f = path.join(__dirname, 'public', 'img', path.basename(p));
+      if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'image/webp' }); return res.end(fs.readFileSync(f)); }
+      res.writeHead(404); return res.end();
+    }
     if (p === '/api/config') return send(res, 200, { googleClientId: GOOGLE_CLIENT_ID || null, fashnConfigured: !!FASHN_API_KEY });
     if (p === '/api/register' && req.method === 'POST') {
       const { name, email, password } = await body(req);
@@ -74,6 +79,27 @@ const server = http.createServer(async (req, res) => {
       const salt = crypto.randomBytes(16).toString('hex');
       const acc = { id: crypto.randomUUID(), name, email: email.toLowerCase(), salt, passHash: hash(password, salt), status: 'pending', triesUsed: 0, google: false, createdAt: Date.now() };
       db.accounts.push(acc); save();
+      const token = crypto.randomUUID(); sessions.set(token, acc.id);
+      return send(res, 200, { token, account: pub(acc) });
+    }
+    if (p === '/api/register-phone' && req.method === 'POST') {
+      const { name, phone, password } = await body(req);
+      const ph = (phone || '').replace(/[^0-9]/g, '').replace(/^964/, '').replace(/^0/, '');
+      if (!name || !/^7[0-9]{9}$/.test(ph) || !password || password.length < 6)
+        return send(res, 400, { error: 'أدخل الاسم ورقم موبايل عراقي صحيح وكلمة سر 6 أحرف فأكثر' });
+      if (db.accounts.some((a) => a.phone === ph)) return send(res, 400, { error: 'هذا الرقم مسجل أصلاً، سجّل دخول' });
+      const salt = crypto.randomBytes(16).toString('hex');
+      const acc = { id: crypto.randomUUID(), name, email: null, phone: ph, salt, passHash: hash(password, salt), status: 'pending', triesUsed: 0, google: false, createdAt: Date.now() };
+      db.accounts.push(acc); save();
+      const token = crypto.randomUUID(); sessions.set(token, acc.id);
+      return send(res, 200, { token, account: pub(acc) });
+    }
+    if (p === '/api/login-phone' && req.method === 'POST') {
+      const { phone, password } = await body(req);
+      const ph = (phone || '').replace(/[^0-9]/g, '').replace(/^964/, '').replace(/^0/, '');
+      const acc = db.accounts.find((a) => a.phone === ph);
+      if (!acc || !acc.passHash || hash(password || '', acc.salt) !== acc.passHash)
+        return send(res, 401, { error: 'الرقم أو كلمة السر غير صحيحة' });
       const token = crypto.randomUUID(); sessions.set(token, acc.id);
       return send(res, 200, { token, account: pub(acc) });
     }
@@ -118,7 +144,7 @@ const server = http.createServer(async (req, res) => {
       const cacheKey = crypto.createHash('sha256').update(image + JSON.stringify(specs) + garmentType).digest('hex');
       const cached = db.generations.find((g) => g.cacheKey === cacheKey);
       if (cached) return send(res, 200, { result: cached.result, cached: true, account: pub(acc) });
-      if (acc.triesUsed >= 10) return send(res, 403, { error: 'خلصت تجاربك العشر' });
+      if (acc.triesUsed >= 9) return send(res, 403, { error: 'خلصت تجاربك التسع' });
       if (db.generations.filter((g) => g.day === today() && g.charged).length >= DAILY_CAP)
         return send(res, 403, { error: 'وصلنا حد تجارب اليوم، جرّب باجر' });
       if (!FASHN_API_KEY) return send(res, 500, { error: 'خدمة التوليد غير مربوطة بعد' });
