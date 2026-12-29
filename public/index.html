@@ -3,117 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لُبسة — جرّب اللبس قبل ما تشتري</title>
+<title>لبسني — استوديو تجربة الملابس الافتراضية</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#faf6f2;color:#2b2118}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eadfd2;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.logo{font-size:26px;font-weight:800;color:#7a1f2b}
-.pill{background:#f3e7da;border-radius:999px;padding:6px 12px;font-size:14px}
-main{max-width:880px;margin:0 auto;padding:16px 14px 110px}
-h1{font-size:24px;margin:10px 0 4px}.sub{color:#7a6a5c;margin:0 0 16px}
-.steps{display:flex;gap:8px;margin:14px 0}
-.step{flex:1;text-align:center;background:#fff;border:1px solid #eadfd2;border-radius:12px;padding:10px 4px;font-weight:700}
-.card{background:#fff;border:1px solid #eadfd2;border-radius:16px;padding:16px;margin:14px 0}
-.card h2{margin:0 0 6px;font-size:19px}.hint{color:#7a6a5c;font-size:14px;margin:0 0 12px}
-input,select{width:100%;padding:12px;border:1px solid #d9c8b4;border-radius:10px;margin:6px 0;font-size:16px;background:#fff}
-button{background:#7a1f2b;color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin:6px 0}
-button.secondary{background:#f3e7da;color:#2b2118}
-button:disabled{opacity:.5}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid #d9c8b4;background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600}
-.chip.on{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
-label{font-weight:700;display:block;margin:12px 0 4px}
-img.preview{width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#f7efe6}
-#bottomBar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #eadfd2;padding:10px 14px;z-index:5}
-#bottomBar .inner{max-width:880px;margin:0 auto}
-.msg{padding:12px;border-radius:12px;margin:10px 0;display:none}
+*{box-sizing:border-box;font-family:'Cairo',system-ui,Tahoma,sans-serif;border-radius:0!important}
+body{margin:0;background:#fff;color:#111}
+.announce{background:#111;color:#fff;text-align:center;padding:9px 12px;font-size:14px;font-weight:700}
+.announce b{color:#f04e23}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e5e5e5;position:sticky;top:0;background:#fff;z-index:9}
+.logo{font-size:32px;font-weight:900;line-height:1}
+.headsub{color:#777;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{color:#f04e23;font-weight:800;font-size:14px;margin:8px 0}
+h1{font-size:52px;line-height:1.15;font-weight:900;margin:6px 0 14px}
+.lead{color:#555;font-size:18px;line-height:1.9;margin:0 0 22px}
+.card{border:1px solid #ddd;padding:18px;margin:18px 0;background:#fff}
+input{width:100%;padding:14px;border:1px solid #ccc;font-size:16px;margin:6px 0;background:#fff}
+button{background:#111;color:#fff;border:0;padding:15px 18px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin:6px 0}
+button.white{background:#fff;color:#111;border:1px solid #111}
+.divider{text-align:center;color:#777;margin:14px 0;font-size:14px}
+.tabs{display:flex;border:1px solid #111}
+.tabs button{margin:0;background:#fff;color:#111}
+.tabs button.on{background:#111;color:#fff}
+.phoneRow{display:flex;direction:ltr}
+.phoneRow .prefix{border:1px solid #ccc;border-right:0;padding:14px 12px;font-weight:800;color:#f04e23;background:#fafafa;white-space:nowrap}
+.phoneRow input{margin:0;text-align:left}
+.note{color:#666;font-size:14px;text-align:center}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.seg button{width:auto;margin:0;padding:9px 16px;background:#fff;color:#111;border:1px solid #111;font-size:15px}
+.seg button.on{background:#111;color:#fff}
+.modelWrap{position:relative;border:1px solid #ddd}
+.modelWrap img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.caption{position:absolute;bottom:52px;right:12px;background:rgba(255,255,255,.92);padding:6px 12px;font-weight:700;font-size:14px}
+.chipbar{position:absolute;bottom:10px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px}
+.chipbar span{background:rgba(17,17,17,.85);color:#fff;padding:7px 14px;font-size:13px;font-weight:700;border-radius:999px!important}
+.ruler{position:absolute;left:10px;top:12%;bottom:18%;width:34px;border-left:2px solid rgba(17,17,17,.35);color:#333;font-size:11px;font-weight:700}
+.ruler i{position:absolute;left:4px;font-style:normal}
+.ruler .mark{position:absolute;left:-2px;background:#f04e23;color:#fff;padding:1px 6px;font-size:12px}
+.stepNum{color:#f04e23;font-weight:900;font-size:20px;margin-top:34px}
+h2{font-size:30px;font-weight:900;margin:4px 0 8px}
+p.body{color:#555;line-height:1.9;font-size:17px;margin:0}
+label{font-weight:800;display:block;margin:14px 0 4px}
+.msg{padding:13px;margin:12px 0;display:none;font-weight:700}
 .msg.err{background:#fde8e8;color:#8a1f1f;display:block}
 .msg.ok{background:#e6f4ea;color:#1e6b34;display:block}
-.compare{position:relative;overflow:hidden;border-radius:12px}
+.compare{position:relative;overflow:hidden;border:1px solid #ddd}
 .compare img{width:100%;display:block}
 .compare .top{position:absolute;inset:0;overflow:hidden}
 .compare .top img{height:100%;object-fit:cover}
 .hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.hist img{width:100%;border-radius:10px}
+.hist img{width:100%}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:8px;border-bottom:1px solid #eadfd2;text-align:right}
-.small{font-size:13px;color:#7a6a5c}
+td,th{padding:8px;border-bottom:1px solid #eee;text-align:right}
+.slides{position:relative;border:1px solid #ddd;overflow:hidden}
+.slides img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.slideCap{position:absolute;bottom:0;right:0;left:0;background:rgba(17,17,17,.82);color:#fff;padding:12px 16px;font-weight:800;display:flex;justify-content:space-between}
+.feat{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.feat .ic{color:#f04e23;font-size:24px}
+.feat b{display:block}
+.feat span{color:#666}
+.ad{border:1px solid #ddd;border-right:5px solid #f04e23;padding:20px;margin:14px 0}
+.ad .brand{font-weight:900;letter-spacing:2px}
+footer{border-top:1px solid #e5e5e5;padding:20px 18px;display:flex;justify-content:space-between;align-items:center}
+footer .logo{font-size:26px}
+footer span{color:#777;font-size:14px}
+#bottomBar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px;z-index:9}
+#bottomBar .inner{max-width:760px;margin:0 auto}
+.pill{background:#111;color:#fff;padding:6px 14px;font-size:14px;font-weight:800}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{width:76px;height:96px;object-fit:cover;border:1px solid #ddd}
 </style>
 </head>
 <body>
-<header><div class="logo">لُبسة</div><div class="pill" id="triesPill">سجّل حتى تجرّب</div></header>
+<div class="announce">جرّب قطع شي إن على موديل حقيقي 360° &nbsp;|&nbsp; <b>التنسيق الكامل (حتى 5 قطع) بنقطة وحدة فقط</b></div>
+<header><div class="logo">لبسني</div><div class="pill" id="triesPill">استوديو تجربة فقط</div></header>
 <main>
-<h1>شوف القطعة عليك قبل ما تشتريها</h1>
-<p class="sub">ارفع صورة القطعة أو سكرين شوت، صمّم الكاركتر، وشوفها ملبوسة بصورة واقعية.</p>
-<div class="steps"><div class="step">١ القطعة</div><div class="step">٢ الكاركتر</div><div class="step">٣ النتيجة</div></div>
+<div class="eyebrow">استوديو قياس افتراضي · موديلات حقيقية 360°</div>
+<h1>جرّب إطلالتك<br>كاملةً قبل الطلب.</h1>
+<p class="lead">ارفع قطعة وحدة أو نسّق طقم كامل من تيشيرت وبنطرون وحذاء وجنطة، وشوفه على نفس الموديل من الأمام والجانب والخلف مع تقريب ذكي للتفاصيل وعرض 3D واقعي.</p>
 <div class="msg" id="msg"></div>
 
 <section class="card" id="accountCard">
-<h2>حسابك</h2>
-<p class="hint" id="accountHint">سجّل بحساب Google أو بالاسم والجيميل. كل حساب جديد يحتاج موافقة صاحب الموقع، وكل حساب معتمد إله 10 تجارب.</p>
 <div id="googleBtn"></div>
-<input id="name" placeholder="الاسم">
-<input id="email" type="email" placeholder="بريد Gmail" dir="ltr">
-<input id="password" type="password" placeholder="كلمة السر">
-<div class="row"><button onclick="register()">سجّل حسابي</button><button class="secondary" onclick="login()">عندي حساب</button></div>
-<button class="secondary" id="logoutBtn" style="display:none" onclick="logout()">تسجيل خروج</button>
+<div class="divider">أو برقم الموبايل العراقي (+964)</div>
+<div class="tabs"><button id="tabNew" class="on" onclick="setTab(true)">حساب جديد برقم عراقي</button><button id="tabLogin" onclick="setTab(false)">تسجيل دخول بالرقم</button></div>
+<input id="name" placeholder="الاسم الكامل (مثال: سارة أحمد)">
+<div class="phoneRow"><div class="prefix">📞 +964</div><input id="phone" inputmode="tel" placeholder="0770 123 4567"></div>
+<input id="password" type="password" placeholder="كلمة المرور (6 أحرف أو أرقام فأكثر)">
+<button id="phoneBtn" onclick="phoneAuth()">فتح حساب برقم الموبايل</button>
+<p class="note" id="accountNote">الدخول عبر Google أو رقم الموبايل العراقي · كل حساب معتمد يحصل <b>9</b> تجارب بعد موافقة صاحب المتجر.</p>
+<button class="white" id="logoutBtn" style="display:none" onclick="logout()">تسجيل خروج</button>
 </section>
 
-<section class="card">
-<h2>١ — القطعة</h2>
-<p class="hint">ارفع صورة واضحة للقطعة أو سكرين شوت من شي إن.</p>
-<input type="file" id="file" accept="image/*">
-<img class="preview" id="garmentPreview" style="display:none">
-<label>نوع القطعة</label>
-<div class="chips" id="garmentType">
-<button class="chip on" data-v="clothing">ملابس</button><button class="chip" data-v="shoes">حذاء</button><button class="chip" data-v="bag">جنطة</button><button class="chip" data-v="accessory">إكسسوار</button>
+<div class="seg" id="viewSeg"><button class="on" data-v="model">الموديل الحقيقي 360°</button><button data-v="results">نتائج اللبس</button></div>
+<div class="seg" id="genderSeg"><button class="on" data-v="female">أنثى</button><button data-v="hijab">محجبة</button><button data-v="male">ذكر</button></div>
+<div class="modelWrap">
+<img id="modelImg" src="/img/female.webp">
+<div class="ruler" id="ruler"><i style="top:0">170</i><i style="top:33%">160</i><i style="top:66%">150</i><i style="bottom:0">140</i><span class="mark" id="rulerMark" style="top:8%">166</span></div>
+<div class="caption" id="modelCaption">أنثى · 166 سم · M · حنطية · طويل مموج · بني غامق</div>
+<div class="chipbar"><span>اسحب للدوران 360° · قرّب للتفاصيل</span><span>☀ إضاءة طبيعية</span></div>
 </div>
-</section>
+<div class="seg"><button class="on">أمام</button><button onclick="msg('زوايا الجانب والخلف تطلع ويا نتيجة التوليد')">جانب</button><button onclick="msg('زوايا الجانب والخلف تطلع ويا نتيجة التوليد')">خلف</button></div>
 
+<div class="stepNum">٠١. قطعة أو تنسيق</div>
+<h2>ارفع صورة أو نسّق طقم كامل</h2>
+<p class="body">ارفع قطعة وحدة أو اجمع حتى 5 قطع (تيشيرت، بنطرون، فستان، حذاء، جنطة، إكسسوار) من صور أو سكرين شوت شي إن، والنظام يركّبها على نفس الجسم بدون ما يغيّر ملامح الموديل. التنسيق الكامل بنقطة وحدة فقط.</p>
 <section class="card">
-<h2>٢ — الكاركتر</h2>
-<label>الجنس</label>
-<div class="chips" id="gender"><button class="chip on" data-v="female">أنثى</button><button class="chip" data-v="male">ذكر</button></div>
-<label>الطول: <span id="heightVal">165</span> سم</label>
-<input type="range" id="height" min="145" max="200" value="165" oninput="heightVal.textContent=this.value">
-<label>القياس</label>
-<div class="chips" id="size"><button class="chip" data-v="S">S</button><button class="chip on" data-v="M">M</button><button class="chip" data-v="L">L</button><button class="chip" data-v="XL">XL</button></div>
-<label>لون البشرة</label>
-<div class="chips" id="skin"><button class="chip on" data-v="light">فاتحة</button><button class="chip" data-v="medium-light">حنطية فاتحة</button><button class="chip" data-v="medium">حنطية</button><button class="chip" data-v="dark">سمراء</button></div>
-<label>تسريحة الشعر</label>
-<div class="chips" id="hairStyle"><button class="chip on" data-v="long straight">طويل ناعم</button><button class="chip" data-v="wavy">مموّج</button><button class="chip" data-v="short">قصير</button><button class="chip" data-v="curly">مجعّد</button></div>
-<label>لون الشعر</label>
-<div class="chips" id="hairColor"><button class="chip on" data-v="dark brown">بني غامق</button><button class="chip" data-v="black">أسود</button><button class="chip" data-v="blonde">أشقر</button><button class="chip" data-v="red">أحمر</button></div>
-<label><input type="checkbox" id="hijab" style="width:auto"> مع حجاب</label>
+<input type="file" id="file" accept="image/*" multiple>
+<div class="thumbs" id="thumbs"></div>
+<label>نوع القطعة الأساسية</label>
+<div class="seg" id="garmentType"><button class="on" data-v="clothing">ملابس</button><button data-v="shoes">حذاء</button><button data-v="bag">جنطة</button><button data-v="accessory">إكسسوار</button></div>
 </section>
 
+<div class="stepNum">٠٢. الكاركتر</div>
+<h2>موديل حقيقي بمواصفاتك</h2>
+<p class="body">اختار الجنس، الطول، القياس، لون البشرة، والتسريحة أو الحجاب — نفس الشخصية بكل الزوايا وبدقة تصوير استوديو.</p>
+<section class="card">
+<label>الطول: <span id="heightVal">166</span> سم</label>
+<input type="range" id="height" min="145" max="200" value="166" oninput="heightVal.textContent=this.value;rulerMark.textContent=this.value">
+<label>القياس</label>
+<div class="seg" id="size"><button data-v="S">S</button><button class="on" data-v="M">M</button><button data-v="L">L</button><button data-v="XL">XL</button></div>
+<label>لون البشرة</label>
+<div class="seg" id="skin"><button data-v="light">فاتحة</button><button class="on" data-v="medium-light">حنطية</button><button data-v="medium">حنطية غامقة</button><button data-v="dark">سمراء</button></div>
+<label>تسريحة الشعر</label>
+<div class="seg" id="hairStyle"><button class="on" data-v="long wavy">طويل مموج</button><button data-v="long straight">طويل ناعم</button><button data-v="short neat">قصير مرتب</button><button data-v="curly">مجعّد</button></div>
+<label>لون الشعر</label>
+<div class="seg" id="hairColor"><button class="on" data-v="dark brown">بني غامق</button><button data-v="black">أسود</button><button data-v="blonde">أشقر</button><button data-v="red">أحمر</button></div>
+</section>
+
+<div class="stepNum">٠٣. النتيجة 3D</div>
+<h2>تقريب ذكي وزوايا 360°</h2>
+<p class="body">يقرب تلقائياً على الحذاء أو الجنطة أو الإكسسوار، مع عرض 3D ومقارنة قبل/بعد، وتوليد الجانب والخلف بدون إعادة توليد الوجه.</p>
 <section class="card" id="resultCard" style="display:none">
-<h2>٣ — هيچ تبين باللبس</h2>
 <div class="compare"><img id="resultImg"><div class="top" id="compareTop"><img id="compareGarment"></div></div>
 <input type="range" min="0" max="100" value="50" oninput="compareTop.style.width=this.value+'%'">
-<p class="small">حرّك المؤشر للمقارنة بين القطعة والنتيجة.</p>
-<div class="row"><button class="secondary" onclick="downloadResult()">تنزيل</button><button class="secondary" onclick="shareResult()">مشاركة</button></div>
+<div style="display:flex;gap:8px"><button class="white" onclick="downloadResult()">تنزيل</button><button class="white" onclick="shareResult()">مشاركة</button></div>
 </section>
+<section class="card" id="historyCard" style="display:none"><h2 style="font-size:22px">تجاربي السابقة</h2><div class="hist" id="history"></div></section>
 
-<section class="card" id="historyCard" style="display:none"><h2>تجاربي السابقة</h2><div class="hist" id="history"></div></section>
+<div class="slides" style="margin-top:36px">
+<img id="slideImg" src="/img/results.webp">
+<div class="slideCap"><span id="slideCap">كارديغان شتوي دافئ بإطلالة أنيقة</span><span id="slideCount">01/04</span></div>
+</div>
+
+<div class="eyebrow" style="margin-top:40px">أحدث موديلات من شي إن ستايلش · إطلالات منتقاة بعناية</div>
+<h2>أناقتك تبدأ من هنا — اكتشف أحدث موديلات شي إن ستايلش.</h2>
+<p class="body">تشكيلة متجددة من أرقى الفساتين، القفاطين المطرزة، والأطقم الشتوية العصرية بتفاصيل فاخرة وقصّات تناسب ذوقك الرفيع.</p>
+<div class="feat"><div class="ic">✦</div><div><b>تشكيلة متجددة</b><span>فساتين، قفاطين، وأطقم موسمية منتقاة</span></div></div>
+<div class="feat"><div class="ic">◎</div><div><b>قياس ذكي 360°</b><span>جرّب القطعة على موديلك قبل الشراء</span></div></div>
+<div class="feat"><div class="ic">⬢</div><div><b>توصيل لكل العراق</b><span>شحن موثوق وسريع لجميع المحافظات</span></div></div>
+<p class="body" style="margin-top:14px">فساتين وسهرات · قفاطين وجلابيات · أطقم شتوية · أحذية وجنط</p>
+
+<h2 style="margin-top:36px">الإعلانات والعروض</h2>
+<div class="ad"><div class="brand">SHEIN STYLISH</div><p class="body" id="adText">شراء وشحن شي إن من العراق — خدمة سريعة وموثوقة، توصيل لجميع المحافظات العراقية.</p></div>
 
 <section class="card">
-<h2>لصاحب الموقع — إدارة الحسابات</h2>
-<input id="ownerPassword" type="password" placeholder="كلمة سر صاحب الموقع">
-<button class="secondary" onclick="adminLogin()">دخول الإدارة</button>
+<h2 style="font-size:22px">لصاحب المتجر — إدارة الحسابات</h2>
+<input id="ownerPassword" type="password" placeholder="كلمة سر صاحب المتجر">
+<button class="white" onclick="adminLogin()">دخول الإدارة</button>
 <div id="adminArea"></div>
 </section>
 </main>
+<footer><div class="logo">لبسني</div><span>استوديو تجربة الملابس الافتراضية · بدون كتالوج أو سلة شراء</span></footer>
 <div id="bottomBar"><div class="inner"><button id="genBtn" onclick="generate()">ولّد صورة اللبس</button></div></div>
 
 <script>
 let token = localStorage.getItem('lubsa_token') || '';
-let ownerToken = '';
-let garmentData = '';
-let account = null;
+let ownerToken = '', account = null, garmentData = '', isNew = true;
 const $ = (id) => document.getElementById(id);
 function msg(text, ok) { const m = $('msg'); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.scrollIntoView({behavior:'smooth', block:'center'}); }
 async function api(path, opts = {}) {
@@ -122,44 +179,76 @@ async function api(path, opts = {}) {
   if (!r.ok) throw new Error(data.error || 'حدث خطأ');
   return data;
 }
-document.querySelectorAll('.chips').forEach(group => group.addEventListener('click', e => {
-  if (!e.target.classList.contains('chip')) return;
-  group.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+document.querySelectorAll('.seg').forEach(group => group.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  group.querySelectorAll('button').forEach(c => c.classList.remove('on'));
   e.target.classList.add('on');
 }));
-const chipVal = (id) => document.querySelector('#' + id + ' .chip.on').dataset.v;
-$('file').addEventListener('change', () => {
-  const f = $('file').files[0]; if (!f) return;
-  const img = new Image();
-  img.onload = () => {
-    const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
-    const c = document.createElement('canvas');
-    c.width = img.width * scale; c.height = img.height * scale;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    garmentData = c.toDataURL('image/jpeg', 0.9);
-    $('garmentPreview').src = garmentData; $('garmentPreview').style.display = 'block';
-  };
-  img.src = URL.createObjectURL(f);
+const segVal = (id) => document.querySelector('#' + id + ' button.on').dataset.v;
+const models = {
+  female: ['/img/female.webp', 'أنثى · 166 سم · M · حنطية · طويل مموج · بني غامق', 166],
+  hijab: ['/img/hijab.webp', 'أنثى · 166 سم · M · حنطية · محجبة', 166],
+  male: ['/img/male.webp', 'ذكر · 180 سم · M · حنطية · قصير مرتب · بني غامق', 180]
+};
+$('genderSeg').addEventListener('click', () => {
+  const v = segVal('genderSeg'); const m = models[v];
+  $('modelImg').src = m[0]; $('modelCaption').textContent = m[1];
+  $('height').value = m[2]; $('heightVal').textContent = m[2]; $('rulerMark').textContent = m[2];
 });
+$('viewSeg').addEventListener('click', () => {
+  const v = segVal('viewSeg');
+  if (v === 'results') { $('modelImg').src = '/img/results.webp'; $('modelCaption').style.display = 'none'; $('ruler').style.display = 'none'; }
+  else { const m = models[segVal('genderSeg')]; $('modelImg').src = m[0]; $('modelCaption').style.display = 'block'; $('ruler').style.display = 'block'; }
+});
+function setTab(n) {
+  isNew = n;
+  $('tabNew').classList.toggle('on', n); $('tabLogin').classList.toggle('on', !n);
+  $('name').style.display = n ? 'block' : 'none';
+  $('phoneBtn').textContent = n ? 'فتح حساب برقم الموبايل' : 'دخول برقم الموبايل';
+}
+async function phoneAuth() {
+  try {
+    const d = isNew
+      ? await api('/api/register-phone', {method:'POST', body:{name:$('name').value, phone:$('phone').value, password:$('password').value}})
+      : await api('/api/login-phone', {method:'POST', body:{phone:$('phone').value, password:$('password').value}});
+    token = d.token; localStorage.setItem('lubsa_token', token); setAccount(d.account);
+    msg(isNew ? 'تم فتح الحساب، بانتظار موافقة صاحب المتجر' : 'أهلاً بعودتك', true);
+  } catch(e) { msg(e.message); }
+}
 function setAccount(acc) {
   account = acc;
   $('logoutBtn').style.display = acc ? 'block' : 'none';
-  if (!acc) { $('triesPill').textContent = 'سجّل حتى تجرّب'; return; }
-  $('triesPill').textContent = acc.status === 'approved' ? `باقي لك ${acc.triesLeft} من 10 تجارب` : 'بانتظار موافقة صاحب الموقع';
-  $('accountHint').textContent = acc.status === 'approved' ? `أهلاً ${acc.name}، حسابك معتمد.` : acc.status === 'rejected' ? 'تم رفض حسابك، تواصل مع صاحب الموقع.' : `أهلاً ${acc.name}، حسابك بانتظار موافقة صاحب الموقع. من يوافق تكدر تجرّب 10 مرات.`;
+  if (!acc) { $('triesPill').textContent = 'استوديو تجربة فقط'; return; }
+  $('triesPill').textContent = acc.status === 'approved' ? `باقي لك ${acc.triesLeft} من 9 تجارب` : 'بانتظار موافقة صاحب المتجر';
+  $('accountNote').textContent = acc.status === 'approved' ? `أهلاً ${acc.name}، حسابك معتمد.` : acc.status === 'rejected' ? 'تم رفض حسابك، تواصل مع صاحب المتجر.' : `أهلاً ${acc.name}، حسابك بانتظار موافقة صاحب المتجر. من يوافق تحصل 9 تجارب.`;
   loadHistory();
 }
-async function register() { try { const d = await api('/api/register', {method:'POST', body:{name:$('name').value, email:$('email').value, password:$('password').value}}); token = d.token; localStorage.setItem('lubsa_token', token); setAccount(d.account); msg('تم التسجيل، حسابك بانتظار موافقة صاحب الموقع', true); } catch(e) { msg(e.message); } }
-async function login() { try { const d = await api('/api/login', {method:'POST', body:{email:$('email').value, password:$('password').value}}); token = d.token; localStorage.setItem('lubsa_token', token); setAccount(d.account); msg('أهلاً بعودتك', true); } catch(e) { msg(e.message); } }
 function logout() { token = ''; localStorage.removeItem('lubsa_token'); setAccount(null); $('historyCard').style.display = 'none'; }
+$('file').addEventListener('change', async () => {
+  const files = [...$('file').files].slice(0, 5);
+  if (!files.length) return;
+  const imgs = await Promise.all(files.map(f => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = URL.createObjectURL(f); })));
+  const cell = 512, cols = Math.ceil(Math.sqrt(imgs.length)), rows = Math.ceil(imgs.length / cols);
+  const c = document.createElement('canvas'); c.width = cell * cols; c.height = cell * rows;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  imgs.forEach((img, i) => {
+    const x = (i % cols) * cell, y = Math.floor(i / cols) * cell;
+    const s = Math.min(cell / img.width, cell / img.height);
+    ctx.drawImage(img, x + (cell - img.width * s) / 2, y + (cell - img.height * s) / 2, img.width * s, img.height * s);
+  });
+  garmentData = c.toDataURL('image/jpeg', 0.9);
+  $('thumbs').innerHTML = imgs.map(i => `<img src="${i.src}">`).join('');
+  msg(imgs.length > 1 ? `انرفعت ${imgs.length} قطع، التنسيق الكامل بنقطة وحدة` : 'انرفعت القطعة', true);
+});
 async function generate() {
   if (!account) return msg('سجّل حسابك أولاً');
-  if (account.status !== 'approved') return msg('حسابك بانتظار موافقة صاحب الموقع');
+  if (account.status !== 'approved') return msg('حسابك بانتظار موافقة صاحب المتجر');
   if (!garmentData) return msg('ارفع صورة القطعة أولاً');
   const btn = $('genBtn'); btn.disabled = true; btn.textContent = 'دا نولّد الصورة… انتظر شوية';
   try {
-    const specs = { gender: chipVal('gender'), height: +$('height').value, size: chipVal('size'), skin: chipVal('skin'), hairStyle: chipVal('hairStyle'), hairColor: chipVal('hairColor'), hijab: $('hijab').checked };
-    const d = await api('/api/generate', {method:'POST', body:{image: garmentData, specs, garmentType: chipVal('garmentType')}});
+    const g = segVal('genderSeg');
+    const specs = { gender: g === 'male' ? 'male' : 'female', height: +$('height').value, size: segVal('size'), skin: segVal('skin'), hairStyle: segVal('hairStyle'), hairColor: segVal('hairColor'), hijab: g === 'hijab' };
+    const d = await api('/api/generate', {method:'POST', body:{image: garmentData, specs, garmentType: segVal('garmentType')}});
     $('resultImg').src = d.result; $('compareGarment').src = garmentData;
     $('resultCard').style.display = 'block'; $('resultCard').scrollIntoView({behavior:'smooth'});
     setAccount(d.account);
@@ -173,8 +262,8 @@ async function loadHistory() {
     if (d.items.length) { $('historyCard').style.display = 'block'; $('history').innerHTML = d.items.map(i => `<img src="${i.result}">`).join(''); }
   } catch {}
 }
-function downloadResult() { const a = document.createElement('a'); a.href = $('resultImg').src; a.download = 'lubsa.jpg'; a.click(); }
-async function shareResult() { try { await navigator.share({ title: 'لُبسة', text: 'شوف شلون تبين القطعة باللبس' }); } catch {} }
+function downloadResult() { const a = document.createElement('a'); a.href = $('resultImg').src; a.download = 'labsni.jpg'; a.click(); }
+async function shareResult() { try { await navigator.share({ title: 'لبسني', text: 'شوف شلون تبين القطعة باللبس' }); } catch {} }
 async function adminLogin() {
   try { const d = await api('/api/admin/login', {method:'POST', body:{password:$('ownerPassword').value}}); ownerToken = d.token; loadAdmin(); }
   catch(e) { msg(e.message); }
@@ -182,13 +271,16 @@ async function adminLogin() {
 async function loadAdmin() {
   const d = await api('/api/admin/accounts', {owner:true});
   const label = {pending:'بانتظار الموافقة', approved:'معتمد', rejected:'مرفوض'};
-  $('adminArea').innerHTML = '<table><tr><th>الاسم</th><th>الجيميل</th><th>الحالة</th><th>التجارب</th><th></th></tr>' +
-    d.accounts.map(a => `<tr><td>${a.name}</td><td dir="ltr">${a.email}</td><td>${label[a.status]}</td><td>${a.triesUsed}/10</td>
+  $('adminArea').innerHTML = '<table><tr><th>الاسم</th><th>الحساب</th><th>الحالة</th><th>التجارب</th><th></th></tr>' +
+    d.accounts.map(a => `<tr><td>${a.name}</td><td dir="ltr">${a.email || ('+964' + a.phone)}</td><td>${label[a.status]}</td><td>${a.triesUsed}/9</td>
     <td>${a.status !== 'approved' ? `<button onclick="decide('${a.id}','approved')">موافقة</button>` : ''}
-    ${a.status !== 'rejected' ? `<button class="secondary" onclick="decide('${a.id}','rejected')">رفض/إلغاء</button>` : ''}</td></tr>`).join('') + '</table>' +
-    (d.accounts.length ? '' : '<p class="small">ماكو حسابات بعد.</p>');
+    ${a.status !== 'rejected' ? `<button class="white" onclick="decide('${a.id}','rejected')">رفض/إلغاء</button>` : ''}</td></tr>`).join('') + '</table>' +
+    (d.accounts.length ? '' : '<p>ماكو حسابات بعد.</p>');
 }
 async function decide(id, status) { await api('/api/admin/decide', {method:'POST', owner:true, body:{id, status}}); loadAdmin(); }
+const slides = [['/img/results.webp','كارديغان شتوي دافئ بإطلالة أنيقة'],['/img/female.webp','قفطان مطرز بلمسات ذهبية فاخرة'],['/img/hijab.webp','فستان تريكو ناعم مع بوت طويل'],['/img/male.webp','جلابية مطرزة بلون أخضر هادئ']];
+let si = 0;
+setInterval(() => { si = (si + 1) % slides.length; $('slideImg').src = slides[si][0]; $('slideCap').textContent = slides[si][1]; $('slideCount').textContent = '0' + (si + 1) + '/04'; }, 4000);
 (async () => {
   const cfg = await api('/api/config').catch(() => ({}));
   if (cfg.googleClientId) {
