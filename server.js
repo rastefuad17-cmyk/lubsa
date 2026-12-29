@@ -9,7 +9,9 @@ const FASHN_API_KEY = process.env.FASHN_API_KEY || '';
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const OWNER_PASSWORD = process.env.OWNER_PASSWORD || 'change-me';
 const DAILY_CAP = parseInt(process.env.DAILY_CAP || '200', 10);
-const DATA_FILE = path.join(__dirname, 'data.json');
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch {}
+const DATA_FILE = path.join(DATA_DIR, 'data.json');
 
 let db = { accounts: [], generations: [] };
 try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); } catch {}
