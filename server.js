@@ -103,6 +103,17 @@ const server = http.createServer(async (req, res) => {
       const token = crypto.randomUUID(); sessions.set(token, acc.id);
       return send(res, 200, { token, account: pub(acc) });
     }
+    if (p === '/api/reset-phone' && req.method === 'POST') {
+      const { phone, storeCode, password } = await body(req);
+      if (storeCode !== (process.env.STORE_CODE || '139000')) return send(res, 403, { error: 'كود المتجر غير صحيح' });
+      const ph = (phone || '').replace(/[^0-9]/g, '').replace(/^964/, '').replace(/^0/, '');
+      const acc = db.accounts.find((a) => a.phone === ph);
+      if (!acc) return send(res, 404, { error: 'ماكو حساب بهذا الرقم' });
+      if (!password || password.length < 6) return send(res, 400, { error: 'كلمة سر جديدة 6 أحرف فأكثر' });
+      acc.salt = crypto.randomBytes(16).toString('hex');
+      acc.passHash = hash(password, acc.salt); save();
+      return send(res, 200, { ok: true });
+    }
     if (p === '/api/login' && req.method === 'POST') {
       const { email, password } = await body(req);
       const acc = db.accounts.find((a) => a.email === (email || '').toLowerCase());
