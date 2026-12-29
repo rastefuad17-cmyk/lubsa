@@ -73,15 +73,23 @@ footer span{color:#777;font-size:14px}
 .pill{background:#111;color:#fff;padding:6px 14px;font-size:14px;font-weight:800}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs img{width:76px;height:96px;object-fit:cover;border:1px solid #ddd}
+.angleBar{position:absolute;bottom:0;right:0;left:0;display:flex;background:rgba(255,255,255,.88)}
+.angleBar button{flex:1;margin:0;background:transparent;color:#111;padding:14px 2px;font-size:14px}
+.angleBar button.on{background:#111;color:#fff}
+main{padding:22px 16px 60px}
+h1{font-size:44px}
+input{padding:16px}
+.tabs button{padding:15px}
+#phoneBtn{padding:18px}
 </style>
 </head>
 <body>
-<div class="announce">جرّب قطع شي إن على موديل حقيقي 360° &nbsp;|&nbsp; <b>التنسيق الكامل (حتى 5 قطع) بنقطة وحدة فقط</b></div>
+<div class="announce">جرّب قطع شي إن على موديل حقيقي 360° &nbsp;|&nbsp; <b>التنسيق الكامل (حتى 5 قطع) بنقطة واحدة فقط</b></div>
 <header><div class="logo">لبسني</div><div class="pill" id="triesPill">استوديو تجربة فقط</div></header>
 <main>
 <div class="eyebrow">استوديو قياس افتراضي · موديلات حقيقية 360°</div>
-<h1>جرّب إطلالتك<br>كاملةً قبل الطلب.</h1>
-<p class="lead">ارفع قطعة وحدة أو نسّق طقم كامل من تيشيرت وبنطرون وحذاء وجنطة، وشوفه على نفس الموديل من الأمام والجانب والخلف مع تقريب ذكي للتفاصيل وعرض 3D واقعي.</p>
+<h1>جرّب إطلالتك<br>كاملة قبل الطلب.</h1>
+<p class="lead">ارفع قطعة واحدة أو نسّق طقم كامل من تيشيرت وبنطرون وحذاء وجنطة، وشوفه على نفس الموديل من الأمام والجانب والخلف مع تقريب ذكي للتفاصيل وعرض 3D واقعي.</p>
 <div class="msg" id="msg"></div>
 
 <section class="card" id="accountCard">
@@ -93,6 +101,8 @@ footer span{color:#777;font-size:14px}
 <input id="password" type="password" placeholder="كلمة المرور (6 أحرف أو أرقام فأكثر)">
 <button id="phoneBtn" onclick="phoneAuth()">فتح حساب برقم الموبايل</button>
 <p class="note" id="accountNote">الدخول عبر Google أو رقم الموبايل العراقي · كل حساب معتمد يحصل <b>9</b> تجارب بعد موافقة صاحب المتجر.</p>
+<p id="forgotLink" style="display:none;text-align:center"><a href="#" onclick="showForgot(event)" style="color:#666">نسيت كلمة المرور؟</a></p>
+<div id="forgotBox" style="display:none"><h3>استعادة كلمة المرور</h3><p class="note" style="text-align:right">أدخل رقم موبايلك وكود المتجر لإعادة تعيين كلمة المرور.</p><label>كود المتجر</label><input id="storeCode" value="139000"><input id="newPassword" type="password" placeholder="كلمة المرور الجديدة (6 أحرف فأكثر)"><button onclick="resetPassword()">التحقق وإعادة التعيين</button><button class="white" onclick="hideForgot()">العودة لتسجيل الدخول</button></div>
 <button class="white" id="logoutBtn" style="display:none" onclick="logout()">تسجيل خروج</button>
 </section>
 
@@ -101,14 +111,14 @@ footer span{color:#777;font-size:14px}
 <div class="modelWrap">
 <img id="modelImg" src="/img/female.webp">
 <div class="ruler" id="ruler"><i style="top:0">170</i><i style="top:33%">160</i><i style="top:66%">150</i><i style="bottom:0">140</i><span class="mark" id="rulerMark" style="top:8%">166</span></div>
-<div class="caption" id="modelCaption">أنثى · 166 سم · M · حنطية · طويل مموج · بني غامق</div>
-<div class="chipbar"><span>اسحب للدوران 360° · قرّب للتفاصيل</span><span>☀ إضاءة طبيعية</span></div>
+<div class="caption" id="modelCaption">أنثى · 166 سم · M · حنطية · طويل ناعم · بني غامق</div>
+<div class="angleBar"><button class="on">أمام</button><button>يمين</button><button>خلف</button><button>يسار</button><button id="autoBtn">⟳ دوران تلقائي</button></div>
 </div>
-<div class="seg"><button class="on">أمام</button><button onclick="msg('زوايا الجانب والخلف تطلع ويا نتيجة التوليد')">جانب</button><button onclick="msg('زوايا الجانب والخلف تطلع ويا نتيجة التوليد')">خلف</button></div>
+<p style="font-weight:800;margin:10px 0 0" id="modelCaption2">أنثى · 166 سم · M · حنطية · طويل ناعم · بني غامق</p><p style="color:#777;margin:0">نفس الكاركتر الأساسي بكل التغييرات</p>
 
 <div class="stepNum">٠١. قطعة أو تنسيق</div>
 <h2>ارفع صورة أو نسّق طقم كامل</h2>
-<p class="body">ارفع قطعة وحدة أو اجمع حتى 5 قطع (تيشيرت، بنطرون، فستان، حذاء، جنطة، إكسسوار) من صور أو سكرين شوت شي إن، والنظام يركّبها على نفس الجسم بدون ما يغيّر ملامح الموديل. التنسيق الكامل بنقطة وحدة فقط.</p>
+<p class="body">ارفع قطعة واحدة أو اجمع حتى 5 قطع (تيشيرت، بنطرون، فستان، حذاء، جنطة، إكسسوار) من صور أو سكرين شوت شي إن، والنظام يركّبها كلها على نفس الموديل.</p>
 <section class="card">
 <input type="file" id="file" accept="image/*" multiple>
 <div class="thumbs" id="thumbs"></div>
@@ -134,7 +144,7 @@ footer span{color:#777;font-size:14px}
 
 <div class="stepNum">٠٣. النتيجة 3D</div>
 <h2>تقريب ذكي وزوايا 360°</h2>
-<p class="body">يقرب تلقائياً على الحذاء أو الجنطة أو الإكسسوار، مع عرض 3D ومقارنة قبل/بعد، وتوليد الجانب والخلف بدون إعادة توليد الوجه.</p>
+<p class="body">يقرب تلقائياً على الحذاء أو الجنطة أو الإكسسوار، مع عرض 3D ومقارنة قبل/بعد، وتوليد الجانب والخلف بدون إعادة توليد.</p>
 <section class="card" id="resultCard" style="display:none">
 <div class="compare"><img id="resultImg"><div class="top" id="compareTop"><img id="compareGarment"></div></div>
 <input type="range" min="0" max="100" value="50" oninput="compareTop.style.width=this.value+'%'">
@@ -144,12 +154,12 @@ footer span{color:#777;font-size:14px}
 
 <div class="slides" style="margin-top:36px">
 <img id="slideImg" src="/img/results.webp">
-<div class="slideCap"><span id="slideCap">كارديغان شتوي دافئ بإطلالة أنيقة</span><span id="slideCount">01/04</span></div>
+<div class="slideCap"><span id="slideCap">كارديغان تريكو بيج مع حزام وبوت أسود</span><span id="slideCount">01/04</span></div>
 </div>
 
 <div class="eyebrow" style="margin-top:40px">أحدث موديلات من شي إن ستايلش · إطلالات منتقاة بعناية</div>
 <h2>أناقتك تبدأ من هنا — اكتشف أحدث موديلات شي إن ستايلش.</h2>
-<p class="body">تشكيلة متجددة من أرقى الفساتين، القفاطين المطرزة، والأطقم الشتوية العصرية بتفاصيل فاخرة وقصّات تناسب ذوقك الرفيع.</p>
+<p class="body">تشكيلة متجددة من أرقى الفساتين، القفاطين المطرزة، والأطقم الشتوية العصرية بتفاصيل فاخرة وقصّات تناسب ذوقك.</p>
 <div class="feat"><div class="ic">✦</div><div><b>تشكيلة متجددة</b><span>فساتين، قفاطين، وأطقم موسمية منتقاة</span></div></div>
 <div class="feat"><div class="ic">◎</div><div><b>قياس ذكي 360°</b><span>جرّب القطعة على موديلك قبل الشراء</span></div></div>
 <div class="feat"><div class="ic">⬢</div><div><b>توصيل لكل العراق</b><span>شحن موثوق وسريع لجميع المحافظات</span></div></div>
@@ -165,7 +175,7 @@ footer span{color:#777;font-size:14px}
 <div id="adminArea"></div>
 </section>
 </main>
-<footer><div class="logo">لبسني</div><span>استوديو تجربة الملابس الافتراضية · بدون كتالوج أو سلة شراء</span></footer>
+<footer style="display:block"><div class="logo">لبسني</div><p style="color:#777">استوديو تجربة الملابس الافتراضية · بدون كتالوج أو سلة شراء</p><div class="seg"><button class="on">الموديل الحقيقي 360°</button><button>نتائج اللبس</button><button onclick="document.getElementById('accountCard').scrollIntoView({behavior:'smooth'})">حسابي</button></div></footer>
 <div id="bottomBar"><div class="inner"><button id="genBtn" onclick="generate()">ولّد صورة اللبس</button></div></div>
 
 <script>
@@ -186,13 +196,13 @@ document.querySelectorAll('.seg').forEach(group => group.addEventListener('click
 }));
 const segVal = (id) => document.querySelector('#' + id + ' button.on').dataset.v;
 const models = {
-  female: ['/img/female.webp', 'أنثى · 166 سم · M · حنطية · طويل مموج · بني غامق', 166],
+  female: ['/img/female.webp', 'أنثى · 166 سم · M · حنطية · طويل ناعم · بني غامق', 166],
   hijab: ['/img/hijab.webp', 'أنثى · 166 سم · M · حنطية · محجبة', 166],
   male: ['/img/male.webp', 'ذكر · 180 سم · M · حنطية · قصير مرتب · بني غامق', 180]
 };
 $('genderSeg').addEventListener('click', () => {
   const v = segVal('genderSeg'); const m = models[v];
-  $('modelImg').src = m[0]; $('modelCaption').textContent = m[1];
+  $('modelImg').src = m[0]; $('modelCaption').textContent = m[1]; $('modelCaption2').textContent = m[1];
   $('height').value = m[2]; $('heightVal').textContent = m[2]; $('rulerMark').textContent = m[2];
 });
 $('viewSeg').addEventListener('click', () => {
@@ -204,8 +214,12 @@ function setTab(n) {
   isNew = n;
   $('tabNew').classList.toggle('on', n); $('tabLogin').classList.toggle('on', !n);
   $('name').style.display = n ? 'block' : 'none';
-  $('phoneBtn').textContent = n ? 'فتح حساب برقم الموبايل' : 'دخول برقم الموبايل';
+  $('phoneBtn').textContent = n ? 'فتح حساب برقم الموبايل' : 'دخول برقم الموبايل'; $('forgotLink').style.display = n ? 'none' : 'block';
 }
+function showForgot(e){e.preventDefault();$('forgotBox').style.display='block';}
+function hideForgot(){$('forgotBox').style.display='none';}
+async function resetPassword(){try{await api('/api/reset-phone',{method:'POST',body:{phone:$('phone').value,storeCode:$('storeCode').value,password:$('newPassword').value}});msg('تم تغيير كلمة المرور، سجّل دخول هسه',true);hideForgot();}catch(e){msg(e.message);}}
+document.querySelectorAll('.angleBar button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.angleBar button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.id!=='autoBtn')msg('زاوية '+b.textContent+' تطلع ويا نتيجة التوليد');}));
 async function phoneAuth() {
   try {
     const d = isNew
@@ -278,7 +292,7 @@ async function loadAdmin() {
     (d.accounts.length ? '' : '<p>ماكو حسابات بعد.</p>');
 }
 async function decide(id, status) { await api('/api/admin/decide', {method:'POST', owner:true, body:{id, status}}); loadAdmin(); }
-const slides = [['/img/results.webp','كارديغان شتوي دافئ بإطلالة أنيقة'],['/img/female.webp','قفطان مطرز بلمسات ذهبية فاخرة'],['/img/hijab.webp','فستان تريكو ناعم مع بوت طويل'],['/img/male.webp','جلابية مطرزة بلون أخضر هادئ']];
+const slides = [['/img/results.webp','كارديغان تريكو بيج مع حزام وبوت أسود'],['/img/female.webp','قفطان مطرز بلمسات ذهبية فاخرة'],['/img/hijab.webp','فستان تريكو ناعم مع بوت طويل'],['/img/male.webp','جلابية مطرزة بلون أخضر هادئ']];
 let si = 0;
 setInterval(() => { si = (si + 1) % slides.length; $('slideImg').src = slides[si][0]; $('slideCap').textContent = slides[si][1]; $('slideCount').textContent = '0' + (si + 1) + '/04'; }, 4000);
 (async () => {
